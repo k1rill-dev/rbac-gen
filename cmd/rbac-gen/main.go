@@ -10,13 +10,13 @@ import (
 )
 
 func main() {
-	configPath := flag.String("config", "", "Path to rbac.yaml")
-	outDir := flag.String("out", "", "Output directory (e.g. internal/rbac)")
-	pkgName := flag.String("package", "rbac", "Package name of generated code")
+	configPath := flag.String("config", "", "Путь до rbac.yaml")
+	outDir := flag.String("out", "", "Куда помещать файлы (e.g. internal/rbac)")
+	pkgName := flag.String("package", "rbac", "Название пакета с сгенерированными файлами")
 	flag.Parse()
 
 	if *configPath == "" || *outDir == "" {
-		fmt.Println("Usage: rbac-gen --config configs/rbac.yaml --out internal/rbac --package rbac")
+		fmt.Println("Как пользоваться: rbac-gen --config configs/rbac.yaml --out internal/rbac --package rbac")
 		os.Exit(1)
 	}
 
