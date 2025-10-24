@@ -8,6 +8,14 @@ const (
 {{- range .Roles }}
 	{{ . }} Role = "{{ . }}"
 {{- end }}
+
+func ValidRoles() []Role {
+	return []Role{
+{{- range .Roles }}
+		{{ . }},
+{{- end }}
+	}
+}
 )
 `
 
