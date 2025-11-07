@@ -6,5 +6,5 @@ type RbacConfig struct {
 }
 
 type RoleConfig struct {
-	Permissions interface{} `yaml:"permissions"`
+	Permissions []string `yaml:"permissions"`
 }

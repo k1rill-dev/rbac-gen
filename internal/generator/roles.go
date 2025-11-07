@@ -8,6 +8,7 @@ const (
 {{- range .Roles }}
 	{{ . }} Role = "{{ . }}"
 {{- end }}
+)
 
 func ValidRoles() []Role {
 	return []Role{
@@ -16,7 +17,6 @@ func ValidRoles() []Role {
 {{- end }}
 	}
 }
-)
 `
 
 func GenerateRoles(outDir, pkg string, roles []string) error {

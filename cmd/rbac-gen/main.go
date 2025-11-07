@@ -38,6 +38,9 @@ func main() {
 	if err := generator.GenerateRoles(*outDir, *pkgName, roles); err != nil {
 		panic(err)
 	}
+	if err := generator.GenerateRBAC(*outDir, *pkgName, cfg); err != nil {
+		panic(err)
+	}
 
 	fmt.Println("✅ RBAC code generated")
 }
