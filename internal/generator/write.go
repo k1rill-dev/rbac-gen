@@ -4,11 +4,17 @@ import (
 	"bytes"
 	"go/format"
 	"os"
+	"path/filepath"
+	"strings"
 	"text/template"
 )
 
+func toGoConst(s string) string {
+	return strings.ReplaceAll(strings.ToUpper(s), " ", "_")
+}
+
 func writeTemplate(filename, tpl string, data any) error {
-	t, err := template.New("tpl").Parse(tpl)
+	t, err := template.New("tpl").Funcs(template.FuncMap{"toConst": toGoConst}).Parse(tpl)
 	if err != nil {
 		return err
 	}
@@ -20,24 +26,30 @@ func writeTemplate(filename, tpl string, data any) error {
 
 	formatted, err := format.Source(buf.Bytes())
 	if err != nil {
-		// если форматирование провалилось — запишем как есть для дебага
-		formatted = buf.Bytes()
+		formatted = buf.Bytes() // для дебага
 	}
 
-	if err := os.MkdirAll(dir(filename), 0755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(filename), 0755); err != nil {
 		return err
 	}
 
 	return os.WriteFile(filename, formatted, 0644)
 }
 
-func dir(path string) string {
-	if i := len(path) - 1; i >= 0 {
-		for ; i >= 0 && path[i] != '/'; i-- {
-		}
-		if i >= 0 {
-			return path[:i]
-		}
+func writeTemplatePy(filename, tpl string, data any) error {
+	t, err := template.New("tpl").Funcs(template.FuncMap{"toConst": toGoConst}).Parse(tpl)
+	if err != nil {
+		return err
 	}
-	return "."
+
+	var buf bytes.Buffer
+	if err := t.Execute(&buf, data); err != nil {
+		return err
+	}
+
+	if err := os.MkdirAll(filepath.Dir(filename), 0755); err != nil {
+		return err
+	}
+
+	return os.WriteFile(filename, buf.Bytes(), 0644)
 }
